@@ -1,11 +1,11 @@
 ---
 layout: home
 titleTemplate: false
-description: zPlayer 是面向 Windows 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。
+description: zPlayer 是面向 Windows 与 Android 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。
 hero:
   name: zPlayer
   text: 让播放更智能更优雅
-  tagline: 从本地文件、NAS 到媒体服务器和在线媒体，把找到、整理和播放放进一个顺手的 Windows 应用。
+  tagline: 从本地文件、NAS 到媒体服务器和在线媒体，把找到、整理和播放放进一个顺手的 Windows 与 Android 应用。
   image:
     src: /assets/logo.png
     alt: zPlayer Logo
@@ -25,7 +25,7 @@ import historyScreenshot from './assets/screenshots/history.webp'
 <div class="zplayer-home-landing">
   <section class="zplayer-home-showcase">
     <div class="zplayer-home-showcase-copy">
-      <p class="zplayer-home-eyebrow">为 Windows 设计的媒体空间</p>
+      <p class="zplayer-home-eyebrow">为 Windows 与 Android 设计的媒体空间</p>
       <h2>找到文件，就能开始播放。</h2>
       <p>不管你的电影在硬盘、NAS、媒体服务器，还是来自在线站点，zPlayer 都先让你用熟悉的方式打开，再慢慢整理成自己的媒体库。</p>
       <div class="zplayer-home-actions">
@@ -35,7 +35,7 @@ import historyScreenshot from './assets/screenshots/history.webp'
       <ul class="zplayer-home-check-list">
         <li>本地、NAS、网络协议和网盘，都可以按目录直接浏览</li>
         <li>Emby、Jellyfin、Plex、飞牛影视、极影视（Beta）、DLNA 等媒体服务器统一连接</li>
-        <li>从文件服务开始，也可以继续整理成刮削首页</li>
+        <li>从文件服务开始，也可以继续整理成刮削首页；Windows 与 Android 设备可在局域网配对同步</li>
       </ul>
     </div>
     <div class="zplayer-home-window">
@@ -107,7 +107,7 @@ import historyScreenshot from './assets/screenshots/history.webp'
       <h2>找到作品，也把它看明白。</h2>
         <p>首页负责发现，媒体详情负责确认和处理：从匹配结果、季集和片源，到收藏、片单、元数据、章节与剧情内容，都围绕这一部作品展开。启用 AI 分析后，还可以在这里浏览生成的章节、故事剧情和内容结构，并与播放器右侧的内容结构互通。</p>
       <ul class="zplayer-home-check-list">
-        <li>重新刮削或从 TMDB 中选择正确的作品</li>
+        <li>重新匹配或从 TMDB 中选择正确的作品</li>
         <li>按季、集、来源和版本选择要播放的内容</li>
         <li>查看章节剧情，管理收藏、片单和观看状态</li>
         <li>查看 AI 识别的章节、故事剧情和内容结构，快速定位关键片段</li>
@@ -180,7 +180,7 @@ import historyScreenshot from './assets/screenshots/history.webp'
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">📂</span>
         <h3><a class="zplayer-home-advantage-title" href="./docs/media/file-services">媒体库管理</a></h3>
-        <p>支持本地文件夹、FTP、SFTP、SMB、WebDAV、AList 等多源挂载。</p>
+        <p>支持本地文件夹、FTP、SFTP、SMB、WebDAV、AList 等多种来源，可按来源单独显示；新增或删除文件后会自动更新。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">☁️</span>
@@ -190,32 +190,32 @@ import historyScreenshot from './assets/screenshots/history.webp'
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🌐</span>
         <h3><a class="zplayer-home-advantage-title" href="./docs/media/online-media">在线媒体</a></h3>
-        <p>支持浏览和搜索已配置站点，可按设置优先进入统一详情，也可直接选择线路播放。</p>
+        <p>支持浏览和搜索已配置站点，按线路播放；可在首页切到在线库独立视图，在线收藏也会进入首页收藏夹。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🏠</span>
         <h3><a class="zplayer-home-advantage-title" href="./docs/media/home-management">首页管理</a></h3>
-        <p>通过扫描与刮削建立可搜索的媒体首页，支持动态栏目、片单与布局调整。</p>
+        <p>把来源中的影视自动识别并匹配海报和资料，支持动态栏目、多级片单、在线栏目与布局调整，新增或删除文件后会自动更新。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🗂️</span>
         <h3><a class="zplayer-home-advantage-title" href="./docs/media/home/media-detail">媒体详情</a></h3>
-        <p>集中处理 TMDB 匹配、季集、片源、收藏、片单、元数据，以及 AI 章节和故事剧情。</p>
+        <p>集中处理 TMDB 匹配、季集、片源、收藏、片单和元数据；支持多平台评分、全剧地图、分季图片与空间景深海报。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">📡</span>
-        <h3><a class="zplayer-home-advantage-title" href="./docs/tools/casting-and-sharing">DLNA 与局域网共享</a></h3>
-        <p>支持投屏播放、媒体渲染与局域网文件共享。</p>
+        <h3><a class="zplayer-home-advantage-title" href="./docs/tools/casting-and-sharing">投屏与 WebDAV 共享</a></h3>
+        <p>支持 DLNA 投屏与接收；可通过 WebDAV 把选中的来源共享给局域网设备，默认只读，下次打开自动恢复。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🧾</span>
         <h3><a class="zplayer-home-advantage-title" href="./docs/media/history">播放历史</a></h3>
-        <p>按日期查看每次播放，汇总作品的观看历程，并翻看月度与年度回顾。</p>
+        <p>按日期查看每次播放，汇总作品的观看历程，按片尾判定已看完，并翻看月度与年度回顾。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🔄</span>
-        <h3><a class="zplayer-home-advantage-title" href="./docs/sync/">观看进度同步</a></h3>
-        <p>可将播放进度同步到媒体服务器，并将观看记录同步到 Bangumi 与 Trakt。</p>
+        <h3><a class="zplayer-home-advantage-title" href="./docs/sync/device-sync">设备同步</a></h3>
+        <p>不用账号和服务器，在同一局域网配对 Windows 与 Android 设备，同步历史、收藏、追剧、书签、票根和首页栏目。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🎬</span>
@@ -245,7 +245,7 @@ import historyScreenshot from './assets/screenshots/history.webp'
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">📖</span>
         <h3><a class="zplayer-home-advantage-title" href="./docs/player/content-modules">书签与笔记系统</a></h3>
-        <p>支持 AI 自动生成、章节时间轴标记、缩略图与概要记录，快速定位精彩片段。</p>
+        <p>支持 AI 自动生成、章节时间轴标记、缩略图与概要记录；书签和 AI 章节可随设备同步，全剧地图可快速定位片段。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">💡</span>
@@ -260,12 +260,12 @@ import historyScreenshot from './assets/screenshots/history.webp'
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🧰</span>
         <h3><a class="zplayer-home-advantage-title" href="./docs/tools/media-toolbox">媒体处理工具箱</a></h3>
-        <p>集成转码、剪辑、字幕、音轨与画面处理等多种实用工具。</p>
+        <p>集成转码、剪辑、字幕、音轨与画面处理等工具，Windows 和 Android 手机上都能直接使用。</p>
       </article>
       <article class="zplayer-home-advantage">
-        <span class="zplayer-home-advantage-icon" aria-hidden="true">🧭</span>
-        <h3><a class="zplayer-home-advantage-title" href="./docs/tools/media-properties-and-export">文档导出</a></h3>
-        <p>可一键导出视频属性 Markdown，保存影片笔记与解析记录。</p>
+        <span class="zplayer-home-advantage-icon" aria-hidden="true">🎟️</span>
+        <h3><a class="zplayer-home-advantage-title" href="./docs/media/ticket-album">光影票根</a></h3>
+        <p>为看完的电影和追完的剧集生成纪念票根，写下观后感、保存留影，并按年份整理年度票根墙。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">📥</span>
@@ -273,9 +273,9 @@ import historyScreenshot from './assets/screenshots/history.webp'
         <p>首页、媒体库和在线库的下载集中到一处，进度、重试和记录一眼看清。</p>
       </article>
       <article class="zplayer-home-advantage">
-        <span class="zplayer-home-advantage-icon" aria-hidden="true">✨</span>
-        <h3><a class="zplayer-home-advantage-title" href="./docs/settings/appearance">Fluent Design 设计</a></h3>
-        <p>以流畅动效与柔和光感，呈现现代美学体验。</p>
+        <span class="zplayer-home-advantage-icon" aria-hidden="true">📱</span>
+        <h3><a class="zplayer-home-advantage-title" href="./docs/getting-started/android">Android 版</a></h3>
+        <p>手机、平板和 Android TV 共用一个安装包，支持触控与遥控器操作，并可与电脑配对同步、离线解锁高级版。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🔐</span>
@@ -288,9 +288,9 @@ import historyScreenshot from './assets/screenshots/history.webp'
         <p>给一个站点地址，AI 会抓页面、写 JS 草稿并验证，通过后装进在线库；旧站点失效时也能让它先查再修。</p>
       </article>
       <article class="zplayer-home-advantage">
-        <span class="zplayer-home-advantage-icon" aria-hidden="true">📌</span>
-        <h3><a class="zplayer-home-advantage-title" href="./docs/media/home/layout#在线栏目">在线栏目</a></h3>
-        <p>把在线库的某个分类固定到首页，打开软件就能接着翻，不用每次重新进站点找。</p>
+        <span class="zplayer-home-advantage-icon" aria-hidden="true">🧭</span>
+        <h3><a class="zplayer-home-advantage-title" href="./docs/media/discovery">发现与追剧日历</a></h3>
+        <p>在发现页逛热门、豆瓣榜单和当季新番并匹配片源；追剧日历集中查看本地、媒体服务器和在线库的排期与片源。</p>
       </article>
       <article class="zplayer-home-advantage">
         <span class="zplayer-home-advantage-icon" aria-hidden="true">🎤</span>

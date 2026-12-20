@@ -1,6 +1,6 @@
 # zPlayer 官网与使用文档
 
-这是 zPlayer 官网和中文使用文档的 VitePress 工程，面向 Windows 用户。
+这是 zPlayer 官网和中文使用文档的 VitePress 工程，面向 Windows 与 Android 用户。
 
 [访问 zPlayer 官网](https://zhaoyunxiong.github.io/zPlayer-Website/) · [从 Microsoft Store 下载](https://apps.microsoft.com/detail/9n2p3rq5vxxj?hl=zh-CN&gl=CN)
 

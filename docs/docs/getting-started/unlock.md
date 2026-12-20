@@ -17,12 +17,24 @@
 
 ## 在哪里购买
 
-1. 确认已从[Microsoft Store](https://apps.microsoft.com/detail/9n2p3rq5vxxj?hl=zh-CN&gl=CN)安装 zPlayer。
+1. 确认已从[Microsoft Store](https://apps.microsoft.com/detail/9n2p3rq5vxxj?hl=zh-CN&gl=CN)安装 Windows 版 zPlayer。
 2. 打开 zPlayer，进入“设置 → 账户”。
 3. 在账户页面找到“立即解锁”，按提示打开 Microsoft Store 完成购买。
 4. 购买完成后回到 zPlayer；如果授权状态没有马上刷新，可以关闭并重新打开软件。
 
 购买和授权都由 Microsoft Store 处理。请确认商店当前登录的 Microsoft 账户，就是你希望永久绑定授权的账户。
+
+## 安卓版离线授权 {#安卓版离线授权}
+
+安卓版没有 Microsoft Store 内购入口，高级版权益通过设备配对签发：
+
+1. 先在 Windows 电脑上通过 Microsoft Store 解锁 zPlayer 高级版。
+2. 让电脑和安卓设备连接同一局域网，并都打开 zPlayer。
+3. 在电脑的“设备同步”中打开“添加设备”，选择“二维码”显示配对码；在安卓设备上打开“设备同步 → 添加设备 → 扫码配对”扫描电脑上的二维码并确认。
+4. 也可以在“附近设备”中由一端发起配对，两端核对确认码后确认。
+5. 配对成功后，安卓设备本机卡片会显示“高级版”标记，并提示“本机已解锁高级功能，离线也可使用”。
+
+离线高级版授权不依赖实时网络，配对后即使离开局域网也可以继续使用高级功能。如果配对时确认码不一致或配对失败，不会签发授权；重新配对即可。完整配对流程和排错见[设备同步](/docs/sync/device-sync)。
 
 ## 买过之后仍然显示未解锁
 

@@ -6,7 +6,7 @@ const base = process.env.VITEPRESS_BASE || '/'
 const siteUrl = `${(process.env.VITEPRESS_SITE_URL || 'https://zhaoyunxiong.github.io/zPlayer-Website/').replace(/\/+$/, '')}/`
 const docsRoot = path.resolve(process.cwd(), 'docs')
 const siteTitle = 'zPlayer · 现代媒体库与播放器'
-const defaultDescription = '面向 Windows 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。'
+const defaultDescription = '面向 Windows 与 Android 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。'
 
 function truncateDescription(value: string) {
   const text = value.replace(/\s+/g, ' ').trim()
@@ -79,6 +79,7 @@ const sidebar = [
       { text: '首页功能与文档索引', link: '/docs/features' },
       { text: '下载、安装与更新', link: '/docs/getting-started/install' },
       { text: '首次启动', link: '/docs/getting-started/first-launch' },
+      { text: '安卓版使用指南', link: '/docs/getting-started/android' },
       { text: '打开文件、链接与种子', link: '/docs/getting-started/open-media' },
       { text: '内购解锁', link: '/docs/getting-started/unlock' },
       { text: '主界面与基本概念', link: '/docs/getting-started/interface' },
@@ -90,6 +91,9 @@ const sidebar = [
     collapsed: false,
     items: [
       { text: '媒体库总览', link: '/docs/media/' },
+      { text: '发现', link: '/docs/media/discovery' },
+      { text: '追剧日历', link: '/docs/media/tracking-calendar' },
+      { text: '光影票根', link: '/docs/media/ticket-album' },
       {
         text: '文件服务与连接',
         collapsed: true,
@@ -111,6 +115,7 @@ const sidebar = [
           { text: 'TMDB 与元数据', link: '/docs/media/home/metadata' },
           { text: '搜索、分类与推荐', link: '/docs/media/home/search-and-recommendation' },
           { text: '媒体详情', link: '/docs/media/home/media-detail' },
+          { text: '海报、背景与空间场景', link: '/docs/media/home/artwork-and-spatial' },
           { text: '精彩片段', link: '/docs/media/home/highlights' },
           { text: '收藏、观看状态与继续观看', link: '/docs/media/home/favorites-and-history' },
           { text: '播放列表', link: '/docs/media/home/playlists' },
@@ -149,7 +154,7 @@ const sidebar = [
       { text: '流媒体链接', link: '/docs/tools/streaming' },
       { text: '媒体处理工具箱', link: '/docs/tools/media-toolbox' },
       { text: '媒体属性与 Markdown 导出', link: '/docs/tools/media-properties-and-export' },
-      { text: '投屏与局域网共享', link: '/docs/tools/casting-and-sharing' },
+      { text: '投屏与 WebDAV 共享', link: '/docs/tools/casting-and-sharing' },
       { text: '协议链接与一键添加', link: '/docs/tools/protocol-links' },
       { text: '储物箱与加密播放', link: '/docs/tools/storage-box' }
     ]
@@ -177,6 +182,7 @@ const sidebar = [
     collapsed: false,
     items: [
       { text: '同步功能概览', link: '/docs/sync/' },
+      { text: '设备同步', link: '/docs/sync/device-sync' },
       { text: '历史同步', link: '/docs/sync/history-sync' },
       { text: 'Bangumi 与 Trakt', link: '/docs/sync/bangumi-and-trakt' },
       { text: '媒体服务器播放进度同步', link: '/docs/sync/media-server' },

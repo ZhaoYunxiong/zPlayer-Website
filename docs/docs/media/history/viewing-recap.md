@@ -4,7 +4,7 @@ import recapScreenshot from '../../../assets/screenshots/history-viewing-recap.w
 
 # 观看回顾：翻看一个月或一年的片单
 
-观看回顾按月份或年份整理观看经历：这一期间从哪部作品开始、最近停在哪一集、重看了什么、看完了哪一季，或者隔了一段时间又接着看了哪部剧。
+观看回顾按月份或年份整理观看经历：这一期间从哪部作品开始、最近停在哪一集、重看了什么、看完了哪一季，或者隔了一段时间又接着看了哪部剧。移动端会使用紧凑布局和底部玻璃面板选择时间；如果想为看完的作品保存纪念票根，请使用[光影票根](/docs/media/ticket-album)。
 
 <a v-bind="{ href: recapScreenshot }" target="_blank" rel="noopener" aria-label="查看观看回顾界面大图">
   <img class="zplayer-screenshot" src="../../../assets/screenshots/history-viewing-recap.webp" width="1446" height="1222" loading="lazy" decoding="async" alt="zPlayer 2026 年 7 月观看回顾，展示本月第一次与最后一次观看的作品、剧集、时间和简介，以及本月片单" />

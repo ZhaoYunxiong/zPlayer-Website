@@ -7,8 +7,9 @@
 | 不想翻菜单，直接搜索并执行操作 | 按 `Ctrl+P`，或按 `Ctrl+Shift+P` 直接进入命令模式 | [命令面板](/docs/tools/command-palette) |
 | 保存并反复播放网络直播、广播或直链 | 左侧“流媒体” | [流媒体链接](/docs/tools/streaming) |
 | 下载、转码、剪辑或处理音轨、字幕 | 媒体右键菜单 →“工具处理”，或命令面板搜“工具箱” | [媒体处理工具箱](/docs/tools/media-toolbox) |
-| 查看完整媒体参数或导出 Markdown | 媒体详情或播放器的媒体操作 | [媒体属性与 Markdown 导出](/docs/tools/media-properties-and-export) |
-| 把媒体投到电视，或让其他设备访问本机文件 | 投屏入口或“设置 → 媒体服务” | [投屏与局域网共享](/docs/tools/casting-and-sharing) |
+| 查看完整媒体参数或导出 Markdown | 媒体详情或播放器右键“属性 → 媒体属性” | [媒体属性与 Markdown 导出](/docs/tools/media-properties-and-export) |
+| 把媒体投到电视，或让其他设备通过 WebDAV 访问本机共享 | 投屏入口，或“设置 → 媒体服务器 → WebDAV 共享” | [投屏与 WebDAV 共享](/docs/tools/casting-and-sharing) |
+| 在已配对设备间同步数据，或导入媒体的来源配置 | 左侧“设备同步” | [设备同步](/docs/sync/device-sync) |
 | 把媒体保存到本地，并集中管理下载任务 | 主界面顶部的下载入口 | [下载中心](/docs/media/downloads) |
 | 用链接唤起 zPlayer，或一键添加数据源 | 浏览器、聊天工具等任意可打开链接的位置 | [协议链接与一键添加](/docs/tools/protocol-links) |
 | 把私密媒体放进不易被文件名和双击直接识别的空间 | “连接管理 → 添加 → 储物箱” | [储物箱与加密播放](/docs/tools/storage-box) |
@@ -16,8 +17,9 @@
 ## 先分清几个容易混淆的入口
 
 - “打开 → 流媒体”适合临时播放一个 URL；左侧“流媒体”适合保存以后还会使用的 URL。
-- “投屏”是 zPlayer 主动把当前媒体发送到电视等接收设备；“DLNA 服务”是让 zPlayer 所在电脑作为接收端出现。
-- “局域网共享”让其他设备读取本机内容；它不会把媒体上传到云端。
+- “投屏”是 zPlayer 主动把当前媒体发送到电视等接收设备；“DLNA 投屏/接收”让 zPlayer 接收其他控制端发送的内容。
+- “WebDAV 共享”让其他设备访问本机选中的连接，默认只读；它不会把媒体上传到云端。本机 FTP 和 DLNA 服务端已移除。
+- “设备同步”只在已配对的 zPlayer 设备之间同步应用数据，不替代文件共享；需要访问本机文件时仍使用 WebDAV 共享或文件服务。
 - “工具箱”会生成或修改媒体文件，开始任务前应单独选择输出位置，并保留原文件。
 
 ::: tip 第一次使用建议

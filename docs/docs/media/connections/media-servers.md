@@ -52,10 +52,9 @@ Emby、Jellyfin 这类服务器经常给同一集挂多个文件，比如 1080p 
 ## DLNA 目录与投屏不是同一件事 {#dlna}
 
 - 在连接管理添加 **DLNA 来源**：从其他 DLNA 服务器浏览媒体目录。
-- 在“设置 → 投屏”启用 **DLNA 投屏**：让其他控制端把媒体发送到 zPlayer，或从 zPlayer 选择渲染设备。
-- 在“设置 → 媒体服务器”开启 **DLNA 服务**：把 zPlayer 可访问的内容提供给局域网设备。
+- 在“设置 → 投屏”启用 **DLNA 投屏/接收**：让其他控制端把媒体发送到 zPlayer，或从 zPlayer 选择渲染设备。
 
-三者方向不同。投屏和共享的完整流程见[投屏与局域网共享](/docs/tools/casting-and-sharing)。
+两者方向不同。zPlayer 已不再提供本机 FTP 和 DLNA 媒体库服务端；想让其他设备访问本机选中的连接，请使用 WebDAV 共享。投屏和共享的完整流程见[投屏与 WebDAV 共享](/docs/tools/casting-and-sharing)。
 
 ## 连接成功后的检查
 

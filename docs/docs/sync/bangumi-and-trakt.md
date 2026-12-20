@@ -17,12 +17,12 @@ Bangumi 和 Trakt 都能记录“看过哪些内容”，但适合的内容和�
 
 ## 设置入口在哪里？
 
-打开：`设置 → 首页 → 历史记录`
+打开：`设置 → 首页 → 观看记录与同步`
 
 这里会看到 Bangumi 和 Trakt 各自的设置区域。两者互相独立，可以只登录其中一个，也可以同时使用；第一次配置时建议只启用一个，出了问题更容易判断是哪一环。
 
 <img class="zplayer-screenshot" src="../../assets/screenshots/sync-settings.webp" width="1727" height="1268" loading="lazy" decoding="async" alt="zPlayer 的 Bangumi 与 Trakt 同步设置界面" />
-<p class="zplayer-screenshot-caption">图：外部账号同步集中在首页设置的历史记录区域，登录和拉取、推送方向分别控制。</p>
+<p class="zplayer-screenshot-caption">图：外部账号同步集中在首页设置的“观看记录与同步”子页面，登录和拉取、推送方向分别控制。</p>
 
 ## 页面上的开关分别做什么？
 
@@ -42,7 +42,7 @@ Bangumi 和 Trakt 都能记录“看过哪些内容”，但适合的内容和�
 ## 推荐的配置流程
 
 1. 先在[首页管理](/docs/media/home-management)中确认作品标题、年份、季数和集数都正确。
-2. 进入 `设置 → 首页 → 历史记录`，打开 Bangumi 或 Trakt 的总开关。
+2. 进入 `设置 → 首页 → 观看记录与同步`，打开 Bangumi 或 Trakt 的总开关。
 3. 点击“登录验证”完成授权并返回应用：Trakt 把窗口里显示的验证码填进 Trakt 授权网页，Bangumi 在浏览器中登录。
 4. 第一次测试时只打开一个方向。已有本地记录、想上传到服务时开“推送”；换设备或已有远端记录、想带回本地时开“拉取”。
 5. 点击“立即同步”，等待提示完成后，到外部网站和 zPlayer 本地记录各检查一次。
@@ -79,7 +79,7 @@ Bangumi 会按作品信息和分集信息寻找对应内容。常见问题是：
 
 Trakt 的电影和剧集匹配主要依赖本地媒体的 TMDB ID。标题看起来一样，不代表两边一定是同一条记录；如果本地没有 TMDB ID、ID 错误，或者刮削到了重制版/特别篇，就可能无法推送或拉取。
 
-遇到匹配问题时，先打开[媒体详情](/docs/media/home/media-detail)，通过[TMDB 与元数据](/docs/media/home/metadata)重新刮削或编辑信息，再进行小范围同步。不要在错误匹配的状态下反复双向同步。
+遇到匹配问题时，先打开[媒体详情](/docs/media/home/media-detail)，通过[TMDB 与元数据](/docs/media/home/metadata)重新匹配或编辑信息，再进行小范围同步。不要在错误匹配的状态下反复双向同步。
 
 ## 两个服务怎么一起用？
 

@@ -11,12 +11,14 @@ zPlayer 的“看不到、播不了、信息不对、同步失败”通常不是
 | 首页或媒体详情加载很慢、网络请求失败 | [网络与 TMDB](/docs/troubleshooting/network-and-tmdb) |
 | 黑屏、花屏、卡顿、音画不同步 | [播放失败、黑屏、卡顿](/docs/troubleshooting/playback) |
 | 字幕、弹幕或声音不正常 | [字幕、弹幕或音频异常](/docs/troubleshooting/subtitle-and-danmaku) |
-| 购买、登录或观看记录不同步 | [账户、授权与同步问题](/docs/troubleshooting/account-and-sync) |
+| 购买、登录、设备配对或观看记录不同步 | [账户、授权与同步问题](/docs/troubleshooting/account-and-sync) |
+| 找不到局域网设备、共享打不开或连接被防火墙拦截 | [投屏与 WebDAV 共享](/docs/tools/casting-and-sharing)、[设备同步](/docs/sync/device-sync)、[同步异常排查](/docs/sync/troubleshooting) |
+| 安卓上权限、扫码或媒体工具异常 | [安卓版使用指南](/docs/getting-started/android#常见问题) |
 | 不知道该提供什么给开发者 | [日志导出与反馈](/docs/troubleshooting/logs-and-feedback) |
 
 ## 一套通用排查顺序
 
-1. 记录 zPlayer 版本、Windows 版本和问题发生的大致时间。
+1. 记录 zPlayer 版本、系统版本（Windows 或 Android 版本）和问题发生的大致时间。
 2. 写下最短复现步骤，例如“打开某个来源 → 点开第一集 → 选择第二条线路 → 黑屏”。
 3. 判断问题只发生在一个文件、一个来源，还是所有媒体都发生。
 4. 用一个简单的本地视频或小目录做对照测试。
@@ -33,12 +35,13 @@ zPlayer 的“看不到、播不了、信息不对、同步失败”通常不是
 
 尽量一次提供：
 
-- Windows 版本和 zPlayer 版本；
+- Windows 或 Android 版本和 zPlayer 版本；
 - 来源类型、连接方式和是否为媒体服务器；
 - 当前媒体的文件名或作品名；
 - 发生时间和最短操作步骤；
 - 是否可以稳定复现；
-- 脱敏后的日志、媒体详情播放诊断或首页刮削信息导出。
+- 脱敏后的日志、媒体详情播放诊断或首页刮削信息导出；
+- 如果涉及局域网同步或共享，说明两台设备是否在同一局域网、防火墙状态和错误提示。
 
 不要在日志或截图中公开密码、Cookie、API Key、访问令牌、邮箱授权码、完整私人地址和不希望泄露的文件路径。
 
