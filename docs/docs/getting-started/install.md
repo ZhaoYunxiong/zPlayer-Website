@@ -1,55 +1,88 @@
+---
+description: 下载 Windows、Android 和 iOS 版 zPlayer。查看 ARM64 APK 安装要求、iPhone 和 iPad 的 Sideloadly 签名步骤，以及如何更新和续签。
+---
+
+<script setup>
+import { onMounted, ref } from 'vue'
+import MobileDownload from '../../.vitepress/theme/MobileDownload.vue'
+
+const releases = ref(null)
+const failed = ref(false)
+
+onMounted(async () => {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8000)
+  try {
+    const response = await fetch('https://api.github.com/repos/ZhaoYunxiong/zPlayer-Releases/releases?per_page=100', {
+      signal: controller.signal
+    })
+    if (!response.ok) throw new Error(String(response.status))
+    const data = await response.json()
+    releases.value = data.filter(item => !item.draft && item.published_at)
+      .sort((a, b) => b.published_at.localeCompare(a.published_at))
+  } catch {
+    failed.value = true
+  } finally {
+    clearTimeout(timer)
+  }
+})
+</script>
+
 # 下载、安装与更新
 
-zPlayer 提供 Windows 版和 Android 版。Windows 版通过 Microsoft Store 安装；Android 版以 APK 安装包安装，同一个安装包支持手机、平板和 Android TV。
+[Windows 商店版](#windows) · [Android APK](#android) · [iPhone 和 iPad 安装指南](#ios)
 
-## Windows：从 Microsoft Store 安装
+## Windows {#windows}
 
-Windows 版最省心的方式是从 Microsoft Store 安装：安装、更新和购买授权都在同一个渠道里完成。
+[从 Microsoft Store 下载 zPlayer](https://apps.microsoft.com/detail/9n2p3rq5vxxj?hl=zh-CN&gl=CN)，选择“获取”或“安装”。完成后从开始菜单打开 zPlayer，按[首次启动指南](/docs/getting-started/first-launch)添加媒体。使用购买时的 Microsoft 账户可[恢复授权](/docs/getting-started/unlock)。
 
-<a class="VPButton brand" href="https://apps.microsoft.com/detail/9n2p3rq5vxxj?hl=zh-CN&gl=CN">打开 Microsoft Store 安装 zPlayer</a>
+## Android {#android}
 
-1. 打开上面的 Microsoft Store 页面，也可以在商店里搜索 **zPlayer**。
-2. 点击“获取”或“安装”，等待 Windows 完成安装。
-3. 从开始菜单启动 zPlayer。
-4. 第一次打开时，先看[首次启动](/docs/getting-started/first-launch)，按自己的使用场景选择入口。
-5. 如果需要连接 Emby、Jellyfin、Plex 等媒体服务器，再查看[内购解锁](/docs/getting-started/unlock)。
+**Android 7.0 及以上，64 位 ARM 系统（arm64-v8a）。** 手机、平板和 Android TV 共用一个 APK。部分电视盒子虽然采用 64 位处理器，但只运行 32 位系统，无法安装此版本。
 
-::: tip 为什么推荐商店版？
-商店版是 Windows 版的官方安装入口。更新软件或恢复购买授权时，Microsoft Store 和购买时使用的 Microsoft 账户可以直接对应起来。
+<MobileDownload platform="android" :releases="releases" :failed="failed" />
+
+1. 用设备下载 APK，或从电脑复制到设备。进入 GitHub 后，在对应版本的 **Assets** 中选择文件名包含 `android-arm64` 的 `.apk`。
+2. 打开 APK。如果系统拦截安装，确认文件来自上方官方仓库，再按提示允许当前浏览器或文件管理器安装应用。装完后可以关闭这项权限。
+3. 打开 zPlayer，选择播放视频、创建媒体库或从其他设备同步。按文件夹扫描影片和读取外挂字幕时，请按提示授予文件访问权限。
+
+::: warning 装过早期调试包？
+如果系统提示签名冲突，请先备份媒体库、设置和本地数据，再卸载旧调试包并安装新版。卸载会清除应用数据。使用同一正式签名的版本通常可以直接覆盖更新。
 :::
 
-## Android：安装 APK
+继续阅读[安卓版使用指南](/docs/getting-started/android)和[安卓版离线授权](/docs/getting-started/unlock#安卓版离线授权)。
 
-Android 版支持手机、平板和 Android TV。
+## iPhone 和 iPad {#ios}
 
-1. 将 zPlayer 的 APK 安装包复制到设备上，或在设备上直接打开安装包。
-2. 如果系统提示“禁止安装未知应用”，按提示允许当前文件管理器或浏览器安装应用。
-3. 完成安装后打开 zPlayer。
-4. 第一次启动会进入欢迎引导，选择“播放视频”“创建我的媒体库”或“我已在使用 zPlayer”从其他设备同步。
-5. 按系统提示授予媒体读取权限；需要按目录扫描影片和读取外挂字幕时，还要在系统设置中开启“所有文件访问”。
+**iOS 15 或 iPadOS 15 及以上。** 当前采用未签名的 IPA，需要一台 Windows 电脑或 Mac、数据线和自己的 Apple 账户。在手机浏览器里点开 IPA 无法直接安装。
 
-Android 版的界面、媒体工具、设备配对和离线高级版权益见[安卓版使用指南](/docs/getting-started/android)。安卓版没有 Microsoft Store 内购入口，高级版权益通过设备配对获得，见[内购解锁](/docs/getting-started/unlock#安卓版离线授权)。
+<MobileDownload platform="ios" :releases="releases" :failed="failed" />
+
+### 用 Sideloadly 安装
+
+1. 在电脑上从 [Sideloadly 官网](https://sideloadly.io/)下载安装工具，按官网提示准备所需组件。
+2. 下载 zPlayer 的 `.ipa` 文件。如果从 GitHub 下载，展开对应版本的 **Assets**，选择文件名包含 `ios` 的 IPA。
+3. 用数据线连接并解锁 iPhone 或 iPad。如有提示，在设备上选择“信任”这台电脑。
+4. 打开 Sideloadly，选中设备，把 IPA 拖入窗口。输入自己的 Apple 账户，点击 **Start**，按提示完成验证，等待安装完成。请勿将密码或验证码发给他人。
+5. 首次打开时，如果系统提示开发者未受信任，请进入“设置 → 通用 → VPN 与设备管理”，确认是自己的开发者账户后再信任。
+6. 在 iOS 16 或 iPadOS 16 及以上系统，按提示进入“设置 → 隐私与安全性 → 开发者模式”，开启后重启并确认。回到主屏幕打开 zPlayer。
+
+### 续签与更新
+
+免费 Apple 账户签名通常有效 **7 天**。到期前可用 Sideloadly 的自动刷新功能，或连接电脑重新签名。若应用突然无法打开，先用原账户重新签名安装，避免直接删除应用导致本地数据丢失。
 
 ## 更新软件
 
-- **Windows**：打开 Microsoft Store，进入 zPlayer 页面即可确认版本和更新状态。更新前不需要移动媒体文件。
-- **Android**：安装新版本 APK 覆盖安装即可，媒体库和设备配对信息会保留。
+- **Windows** 在 Microsoft Store 的“库”中检查更新。
+- **Android** 下载新版本 APK，使用相同签名覆盖安装。
+- **iOS 和 iPadOS** 下载新 IPA，用原 Apple 账户和相同的应用标识重新安装。续签原来的 IPA 不会自动升级 zPlayer。
 
-如果更新后发现菜单或功能位置变化，回到对应的使用文档即可。
+移动端的历史版本和更新说明见 [zPlayer 官方发布仓库](https://github.com/ZhaoYunxiong/zPlayer-Releases/releases)。测试版可能存在兼容性问题，更新前建议先备份重要数据。
 
 ## 安装遇到问题
 
-### Windows
+- **Windows 商店无法下载**　确认商店能安装其他应用，再重新打开 zPlayer 商店页。
+- **Android 中文显示为方框**　请升级到内置中文字体的较新版本。文件权限、扫码配对和局域网连接问题见[安卓版常见问题](/docs/getting-started/android#常见问题)。
+- **Sideloadly 找不到设备**　先解锁设备并确认信任电脑，检查数据线能否传输数据，再重新连接。
 
-如果商店页面无法打开、下载停滞或安装失败，可以先确认 Windows 的 Microsoft Store 本身能够正常安装其他应用，再重新打开 zPlayer 商店页。
-
-不要从不明镜像下载所谓“免安装版”或修改版。仍然无法安装时，请前往[获取帮助](/support)反馈 Windows 版本、商店提示和 zPlayer 版本信息。
-
-### Android
-
-- 安装包无法安装：确认设备是常见的安卓手机、平板或电视，并允许当前应用安装未知来源应用。
-- 中文显示成方框：请升级到较新版本，zPlayer 已内置中文字体。
-- 打开本地文件夹或读取外挂字幕失败：到系统设置中允许 zPlayer 访问所有文件，再重新选择目录。
-- 扫码配对或局域网连接失败：确认两台设备处于同一局域网，并授予相机或本地网络权限。
-
-更多排查见[安卓版使用指南](/docs/getting-started/android#常见问题)。
+仍然无法安装时，请在[获取帮助](/support)中提供设备型号、系统版本、zPlayer 版本和错误提示。

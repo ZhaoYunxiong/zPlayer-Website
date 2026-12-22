@@ -113,6 +113,15 @@ for (const seoPage of ['index.html', path.join('docs', 'index.html')]) {
   }
 }
 
+// 官网首屏和客户端的“关于”页都依赖这两个固定地址。
+const home = await readFile(path.join(outputRoot, 'index.html'), 'utf8')
+for (const platform of ['android', 'ios']) {
+  const target = `/docs/getting-started/install#${platform}`
+  if (!home.includes(`${target}"`)) {
+    failures.push(`首页缺少移动端安装入口 ${target}`)
+  }
+}
+
 for (const file of markdownFiles) {
   const content = await readFile(file, 'utf8')
   const relativeFile = path.relative(workspaceRoot, file)

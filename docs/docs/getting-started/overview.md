@@ -1,6 +1,6 @@
 # 先别急着配置一大堆东西
 
-zPlayer 可以只是一个“点开就播”的播放器，也可以把电脑硬盘、NAS 和媒体服务器整理成一套每天都会回来的片库。它提供 Windows 版和 Android 版，两端的核心媒体库与播放能力一致，设备之间还可以通过局域网配对同步数据。
+zPlayer 可以只是一个“点开就播”的播放器，也可以把电脑硬盘、NAS 和媒体服务器整理成一套每天都会回来的片库。你可以在 Windows、Android、iPhone 和 iPad 上使用 zPlayer。
 
 第一次使用时，最重要的不是把所有选项都看一遍，而是先判断：你现在是想播放一个文件，还是准备长期管理一整套媒体。
 
@@ -27,7 +27,8 @@ zPlayer 可以只是一个“点开就播”的播放器，也可以把电脑硬
 | --- | --- | --- |
 | 临时播放一个本地视频 | 点击左上角“打开 → 文件”；设置默认应用后也可在资源管理器中双击 | [打开文件、链接与种子](/docs/getting-started/open-media) |
 | 长期浏览电脑或 NAS 里的文件 | 进入“媒体库”，点击“连接管理”，添加视频所在的位置 | [文件服务](/docs/media/file-services) |
-| 在手机、平板或 Android TV 上使用 | 安装 Android 版，首次启动按引导授予媒体权限 | [安卓版使用指南](/docs/getting-started/android) |
+| 在 iPhone 或 iPad 上使用 | 用电脑为 IPA 签名并安装 | [iOS 安装指南](/docs/getting-started/install#ios) |
+| 在安卓手机、平板或 Android TV 上使用 | 安装 Android 版，首次启动按引导授予媒体权限 | [安卓版使用指南](/docs/getting-started/android) |
 | 连接 Emby、Jellyfin、Plex 等服务器 | 在“连接管理”中添加媒体服务器 | [文件服务](/docs/media/file-services) · [内购解锁](/docs/getting-started/unlock) |
 | 把电影和电视剧整理成海报墙 | 先添加文件位置，再进入“首页”进行扫描和刮削 | [首页管理](/docs/media/home-management) |
 | 直接搜索在线内容 | 进入“在线库” | [在线媒体](/docs/media/online-media) |

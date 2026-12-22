@@ -6,7 +6,7 @@ const base = process.env.VITEPRESS_BASE || '/'
 const siteUrl = `${(process.env.VITEPRESS_SITE_URL || 'https://zhaoyunxiong.github.io/zPlayer-Website/').replace(/\/+$/, '')}/`
 const docsRoot = path.resolve(process.cwd(), 'docs')
 const siteTitle = 'zPlayer · 现代媒体库与播放器'
-const defaultDescription = '面向 Windows 与 Android 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。'
+const defaultDescription = '面向 Windows、Android 和 iOS 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。'
 
 function truncateDescription(value: string) {
   const text = value.replace(/\s+/g, ' ').trim()
@@ -269,7 +269,7 @@ export default defineConfig({
   head: [
     ['link', { rel: 'icon', href: base + 'assets/logo.png' }],
     ['meta', { name: 'theme-color', content: '#5b5bd6' }],
-    ['meta', { name: 'keywords', content: 'zPlayer,Windows 播放器,媒体库,NAS,Emby,Jellyfin,Plex' }],
+    ['meta', { name: 'keywords', content: 'zPlayer,Windows 播放器,Android,iOS,iPadOS,媒体库,NAS,Emby,Jellyfin,Plex' }],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { name: 'twitter:card', content: 'summary' }]
   ],

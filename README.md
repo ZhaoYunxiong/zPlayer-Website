@@ -1,8 +1,14 @@
 # zPlayer 官网与使用文档
 
-这是 zPlayer 官网和中文使用文档的 VitePress 工程，面向 Windows 与 Android 用户。
+这是 zPlayer 官网和中文使用文档的 VitePress 工程，面向 Windows、Android、iPhone 和 iPad 用户。
 
 [访问 zPlayer 官网](https://zhaoyunxiong.github.io/zPlayer-Website/) · [从 Microsoft Store 下载](https://apps.microsoft.com/detail/9n2p3rq5vxxj?hl=zh-CN&gl=CN)
+
+## 移动端发布
+
+[下载与安装](https://zhaoyunxiong.github.io/zPlayer-Website/docs/getting-started/install)的 `#android` 和 `#ios` 锚点同时供官网首页和应用“关于”页使用。
+
+在 [zPlayer-Releases](https://github.com/ZhaoYunxiong/zPlayer-Releases/releases) 发布时，把安装包作为 Release 附件上传，沿用 `zPlayer-android-arm64-v1.5.0.beta.apk` 和 `zPlayer-ios-v1.5.0.beta.ipa` 的命名格式，测试版本勾选 Pre-release。网站从最近 100 条公开发布记录中分别查找两个平台的正式版和更新的测试版。无需手动改下载链接。
 
 ## 本地预览
 

@@ -1,18 +1,24 @@
 ---
 layout: home
 titleTemplate: false
-description: zPlayer 是面向 Windows 与 Android 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。
+description: zPlayer 是面向 Windows、Android 和 iOS 的媒体库与播放器，支持本地文件、NAS、媒体服务器和在线媒体。
 hero:
   name: zPlayer
   text: 让播放更智能更优雅
-  tagline: 从本地文件、NAS 到媒体服务器和在线媒体，把找到、整理和播放放进一个顺手的 Windows 与 Android 应用。
+  tagline: 在电脑、手机和电视上，浏览和播放本地文件、NAS 与媒体服务器里的影片。
   image:
     src: /assets/logo.png
     alt: zPlayer Logo
   actions:
     - theme: brand
-      text: 下载 zPlayer
+      text: 下载 Windows 版
       link: https://apps.microsoft.com/detail/9n2p3rq5vxxj?hl=zh-CN&gl=CN
+    - theme: alt
+      text: 下载 Android 版
+      link: /docs/getting-started/install#android
+    - theme: alt
+      text: 下载 iOS 版
+      link: /docs/getting-started/install#ios
     - theme: alt
       text: 开始使用
       link: /docs/
@@ -25,7 +31,7 @@ import historyScreenshot from './assets/screenshots/history.webp'
 <div class="zplayer-home-landing">
   <section class="zplayer-home-showcase">
     <div class="zplayer-home-showcase-copy">
-      <p class="zplayer-home-eyebrow">为 Windows 与 Android 设计的媒体空间</p>
+      <p class="zplayer-home-eyebrow">从播放到媒体管理</p>
       <h2>找到文件，就能开始播放。</h2>
       <p>不管你的电影在硬盘、NAS、媒体服务器，还是来自在线站点，zPlayer 都先让你用熟悉的方式打开，再慢慢整理成自己的媒体库。</p>
       <div class="zplayer-home-actions">
@@ -312,6 +318,7 @@ import historyScreenshot from './assets/screenshots/history.webp'
       <p>第一次使用不需要先配置复杂选项，从一部视频或一个文件夹开始，就能逐步找到适合自己的方式。</p>
     </div>
     <div class="zplayer-home-final-actions">
+      <a class="zplayer-home-action zplayer-home-action-light" href="./docs/getting-started/install">下载与安装 <span>→</span></a>
       <a class="zplayer-home-action zplayer-home-action-light" href="./docs/">阅读使用文档 <span>→</span></a>
     </div>
   </section>

@@ -1,6 +1,6 @@
 # 使用文档
 
-欢迎使用 zPlayer 使用文档。这里按真实使用顺序介绍从安装、连接媒体来源，到整理首页、播放内容和同步记录的完整流程。zPlayer 提供 Windows 版与 Android 版，两端可以共用同一套来源配置思路，并通过设备同步共享观看数据。
+欢迎使用 zPlayer 使用文档。这里按真实使用顺序介绍从安装、连接媒体来源，到整理首页、播放内容和同步记录的完整流程。请先选择你的设备：[Windows](/docs/getting-started/install#windows)、[Android](/docs/getting-started/install#android) 或 [iPhone 和 iPad](/docs/getting-started/install#ios)。
 
 ## 推荐阅读顺序
 
