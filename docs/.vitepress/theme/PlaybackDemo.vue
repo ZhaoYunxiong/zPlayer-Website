@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
-import search from '../../assets/screenshots/player-content-search.webp'
+import demoFrame from './demo-frame.webp'
 
-// 同步区复用同一播放器，两台设备只展示进度，不截获点击或键盘焦点。
-const props = defineProps<{ device?: 'desktop' | 'phone' }>()
+const props = defineProps<{
+  device?: 'desktop' | 'phone'
+  story?: { name: string; frames: { at: number; image: string }[] }
+}>()
 const phone = props.device === 'phone'
 
 // 用官网原图的静帧演示桌面控制栏，字幕和章节为交互样例。
@@ -22,14 +24,17 @@ const chapters = [
   [1182, '那就明天见。', 'See you tomorrow, then.']
 ] as const
 const frame = ref<HTMLElement>()
-const bilingual = ref(true)
-const comments = ref(true)
-const position = ref(props.device ? 821 : 39)
+// 内容搜索和播放器共享播放位置，设备缩略图只展示固定进度。
+const playbackTime = defineModel<number>('position', { default: 39 })
+const position = props.device ? ref(821) : playbackTime
 const preview = ref<number>()
-const panel = ref<'settings' | 'chapters' | 'search' | null>(null)
 const speed = ref(1)
 const playing = ref(false)
-const current = computed(() => chapters.filter(([at]) => at <= position.value).length - 1)
+const stops = computed(() => props.story?.frames.map(frame => frame.at) ?? chapters.map(([at]) => at))
+function chapterAt(seconds: number) {
+  return stops.value.filter(at => at <= seconds).length - 1
+}
+const current = computed(() => chapterAt(position.value))
 const line = computed(() => chapters[current.value])
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -55,6 +60,7 @@ function togglePlayback() {
   timer = setInterval(() => seek(position.value + speed.value), 1000)
 }
 onUnmounted(pause)
+defineExpose({ pause })
 
 function previewAt(event: PointerEvent) {
   const box = (event.currentTarget as HTMLInputElement).parentElement!.getBoundingClientRect()
@@ -70,41 +76,46 @@ async function fullscreen() {
 </script>
 
 <template>
-  <div :class="device ? ['device-frame', device] : 'play-demo'" :inert="!!device">
-    <div ref="frame" class="frame" role="group" aria-label="zPlayer 桌面播放器预览" @keydown.esc="panel = null; frame?.classList.remove('expanded')">
-      <div class="scene" @click.self="panel = null">
+  <div :class="[{ 'device-frame': device, 'story-player': story, 'play-demo': !device && !story }, device]" :inert="!!device">
+    <div ref="frame" class="frame" role="group" aria-label="zPlayer 桌面播放器预览" @keydown.esc="frame?.classList.remove('expanded')">
+      <div class="scene">
+        <template v-if="story">
+          <img v-for="(shot, index) in story.frames" :key="shot.at" :src="shot.image" alt="" loading="lazy"
+            class="shot" :class="{ shown: current === index }">
+          <slot />
+        </template>
         <div class="titlebar">
           <img :src="withBase('/assets/logo.png')" alt="zPlayer">
-          <span>12. 就这样天使大人迎来了重要的日子 - 关于邻家的天使大人不知不觉把我惯成了废人这档子事 S02E12.mkv</span>
+          <span>{{ story?.name ?? '12. 就这样天使大人迎来了重要的日子 - 关于邻家的天使大人不知不觉把我惯成了废人这档子事 S02E12.mkv' }}</span>
           <svg v-if="phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h1m6 0h1m6 0h1" stroke-width="3"/></svg>
           <svg v-else viewBox="0 0 144 36" aria-hidden="true"><path d="M19 18h10m38-5h10v10H67zM115 13l10 10m0-10-10 10"/></svg>
         </div>
-        <div v-if="!device && comments" class="comments" aria-hidden="true">
+        <div v-if="!device && !story" class="comments" aria-hidden="true">
           <span>拜托快点第三季</span><span>这一幕真的好温柔</span>
           <span>终于等到这里了！</span><span>跪求第三季！拜托！</span>
         </div>
-        <div v-if="!device" class="lines" :key="line[0]">
+        <div v-if="!device && !story" class="lines" :key="line[0]">
           <strong>{{ line[1] }}</strong>
-          <span v-if="bilingual">{{ line[2] }}</span>
+          <span>{{ line[2] }}</span>
         </div>
         <div class="dock">
           <div class="tools">
-            <button type="button" title="播放设置" :aria-expanded="panel === 'settings'" @click="panel = panel === 'settings' ? null : 'settings'">
+            <span class="aux" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M10 1h4l.6 3 2.8 1.6 2.9-.8 2 3.5-2.2 2v3.4l2.2 2-2 3.5-2.9-.8-2.8 1.6-.6 3h-4l-.6-3-2.8-1.6-2.9.8-2-3.5 2.2-2v-3.4l-2.2-2 2-3.5 2.9.8L9.4 4Z"/><circle cx="12" cy="12" r="4"/></svg>
-            </button>
+            </span>
             <span class="spacer"></span>
             <span class="desktop" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zM14 9q3 3 0 6m3-9q6 6 0 12m3-15q7 9 0 18"/></svg></span>
             <span class="desktop" v-if="!phone" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2 9 9-6 2-5 7-7-7 7-5zM8 16l-6 6"/></svg></span>
             <button type="button" title="快退 10 秒" @click="seek(position - 10)">
               <svg viewBox="0 0 24 24"><path d="M12 4 2 12l10 8zm10 0-10 8 10 8z"/></svg>
             </button>
-            <button type="button" title="上一章节" @click="seek(chapters[Math.max(0, current - 1)][0])">
+            <button type="button" title="上一章节" @click="seek(stops[Math.max(0, current - 1)])">
               <svg viewBox="0 0 24 24"><path d="M3 2v20M21 3 7 12l14 9Z"/></svg>
             </button>
             <button type="button" class="play" :title="playing ? '暂停演示' : '播放演示'" @click="togglePlayback">
               <svg viewBox="0 0 24 24"><path :d="playing || phone ? 'M5 3h4v18H5zM15 3h4v18h-4z' : 'M4 3Q4 1 6 2L21 11Q23 12 21 13L6 22Q4 23 4 21Z'"/></svg>
             </button>
-            <button type="button" title="下一章节" @click="seek(chapters[current + 1]?.[0] ?? duration)">
+            <button type="button" title="下一章节" @click="seek(stops[current + 1] ?? duration)">
               <svg viewBox="0 0 24 24"><path d="M21 2v20M3 3l14 9-14 9Z"/></svg>
             </button>
             <button type="button" title="快进 10 秒" @click="seek(position + 10)">
@@ -118,12 +129,12 @@ async function fullscreen() {
               <svg viewBox="0 0 24 24"><path d="M3 21 21 3M3 13v8h8M13 3h8v8"/></svg>
             </button>
             <span class="spacer"></span>
-            <button type="button" title="内容搜索截图" :aria-expanded="panel === 'search'" @click="panel = panel === 'search' ? null : 'search'">
+            <span class="aux ai" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M10 2Q10 9 3 10q7 1 7 8 1-7 8-8-7-1-8-8ZM18 13q0 4-4 5 4 1 4 5 1-4 5-5-4-1-5-5Z"/></svg>
-            </button>
-            <button type="button" title="章节列表" :aria-expanded="panel === 'chapters'" @click="panel = panel === 'chapters' ? null : 'chapters'">
+            </span>
+            <span class="aux" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M1 3h17M1 12h22M1 21h14"/></svg>
-            </button>
+            </span>
           </div>
           <div class="track">
             <span>{{ clock(position) }}</span>
@@ -131,30 +142,17 @@ async function fullscreen() {
               <svg viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true">
                 <path fill="currentColor" d="M0 20 3 8 5 14 10 16 15 15 19 4 24 14 31 15 36 16 40 12 45 16 51 15 55 20 60 16 66 18 70 15 76 18 89 19 93 17 97 11 101 17 106 14 111 16 119 12 122 15 130 14 135 19 144 12 150 14 157 11 167 16 174 14 181 17 192 13 199 15 202 19 212 15 219 14 223 11 230 16 238 12 245 17 249 16 255 4 261 12 265 18 272 12 277 15 284 10 291 12 295 6 305 14 315 12 323 8 332 14 346 11 350 17 361 10 365 16 374 18 381 14 386 0 392 9 400 14V20Z"/>
               </svg>
-              <i v-for="[at] in chapters" :key="at" :style="{ left: at / duration * 100 + '%' }"></i>
-              <input type="range" min="0" :max="duration" :value="position" aria-label="拖动高能进度条预览字幕"
+              <i v-for="at in stops" :key="at" :style="{ left: at / duration * 100 + '%' }"></i>
+              <input type="range" min="0" :max="duration" :value="position" :aria-label="story ? '拖动进度条预览片段' : '拖动高能进度条预览字幕'"
                 :aria-valuetext="clock(position)" @input="seek(($event.target as HTMLInputElement).valueAsNumber)"
                 @pointermove="previewAt" @pointerleave="preview = undefined" @pointercancel="preview = undefined">
               <div v-if="preview !== undefined" class="preview" :style="{ left: preview / duration * 100 + '%' }">
-                <img src="./demo-frame.webp" alt="">{{ clock(preview) }}
+                <img :src="story?.frames[chapterAt(preview)].image ?? demoFrame" alt="">{{ clock(preview) }}
               </div>
             </div>
             <span>{{ clock(duration) }}</span>
           </div>
         </div>
-        <aside v-if="panel" class="panel">
-          <button type="button" class="close" aria-label="关闭面板" @click="panel = null">×</button>
-          <template v-if="panel === 'settings'">
-            <b>播放设置</b>
-            <label><input v-model="bilingual" type="checkbox">双语字幕</label>
-            <label><input v-model="comments" type="checkbox">显示弹幕</label>
-          </template>
-          <img v-else-if="panel === 'search'" :src="search" alt="zPlayer 内容搜索界面截图">
-          <template v-else>
-            <b>章节列表</b>
-            <button v-for="[at, text] in chapters" :key="at" type="button" @click="seek(at); panel = null">{{ clock(at) }}　{{ text }}</button>
-          </template>
-        </aside>
       </div>
     </div>
   </div>
@@ -191,7 +189,28 @@ async function fullscreen() {
 .frame:is(:fullscreen, .expanded) { border-radius: 0; }
 .frame:is(:fullscreen, .expanded) .scene { width: min(100vw, 177.7778vh); container: player / inline-size; }
 .titlebar, .tools, .track { display: flex; align-items: center; }
+.story-player .frame { box-shadow: none; border-radius: 0; }
+.story-player .scene { background: #081727; }
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  opacity: 0;
+  transition: opacity .5s;
+}
+.shot.shown { opacity: 1; }
+@media (min-width: 901px) {
+  /* 搜索侧栏贴在窗口右侧，悬浮控制栏在剩余画面内居中。 */
+  .story-player .frame:not(:fullscreen, .expanded) .dock {
+    left: calc((100% - var(--drawer-width, 0%)) / 2);
+    width: var(--story-dock, 49%);
+  }
+}
 .titlebar {
+  position: relative;
   height: 5.6%;
   padding: 0 1%;
   font-size: max(10px, 1.18cqw);
@@ -234,7 +253,7 @@ async function fullscreen() {
   box-shadow: 0 6px 22px #0005, inset 0 0 0 1px #ffffff29;
 }
 .tools { height: 9cqw; padding: 0 1%; }
-.tools button, .tools .desktop {
+.tools button, .tools .desktop, .tools .aux {
   display: grid;
   place-items: center;
   width: 7.7%;
@@ -242,12 +261,11 @@ async function fullscreen() {
   border-radius: 5px;
   font-size: 2.6cqw;
 }
-.tools button:first-child, .tools button:last-child { width: 5%; }
-.tools button:hover, .tools button[aria-expanded=true] { background: #fff3; }
+.tools .aux { width: 5%; }
+.tools button:hover { background: #fff3; }
 .tools .spacer { flex: 1; }
 .tools svg { width: 3.1cqw; filter: drop-shadow(0 1px 1px #0004); }
 .tools .play svg { width: 4.6cqw; }
-.tools button:nth-last-child(2) { width: 5%; }
 .track {
   height: 7.6cqw;
   padding: 0 2%;
@@ -328,36 +346,18 @@ async function fullscreen() {
   font-size: max(10px, 2cqw);
 }
 .preview img { border-radius: 4px; margin-bottom: 3px; }
-.panel {
-  position: absolute;
-  inset: 5% 1.5% auto auto;
-  max-height: 90%;
-  overflow: auto;
-  padding: 14px;
-  background: #1a1a21ed;
-  border-radius: 8px;
-  text-align: left;
-  font-size: clamp(12px, 1.35cqw, 18px);
-}
-.panel img { width: min(32cqw, 240px); }
-.panel label, .panel button { display: block; padding: 8px; }
-.panel button:hover { background: #fff2; }
-.panel label input { margin-right: 8px; }
-.panel b { display: block; margin: 6px 45px 10px 8px; }
-.panel .close { position: sticky; float: right; top: 0; line-height: 1; font-size: 18px; }
 @container player (max-width: 620px) {
   .titlebar { height: 10%; }
   .titlebar svg { width: 20%; }
   .comments span:nth-child(2) { top: 15%; left: 65%; }
   .dock { background: #1717228c; }
-  .tools .desktop, .tools button:nth-last-child(2) { display: none; }
-  .tools button, .tools button:first-child, .tools button:last-child { width: 11%; }
+  .tools .desktop, .tools .ai { display: none; }
+  .tools button, .tools .aux { width: 11%; }
   .tools { height: 10cqw; }
   .tools svg { width: 4.5cqw; }
   .tools .play svg { width: 6cqw; }
   .track { font-size: 2.9cqw; }
   .lines { bottom: 36%; }
-  .panel img { width: 50cqw; }
 }
 
 /* 缩放的是设备里的完整窗口，不能根据缩略图宽度折叠桌面控件。 */

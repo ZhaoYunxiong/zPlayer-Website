@@ -116,7 +116,7 @@ for (const seoPage of ['index.html', path.join('docs', 'index.html')]) {
 // 官网首屏和客户端的“关于”页都依赖这两个固定地址。
 const home = await readFile(path.join(outputRoot, 'index.html'), 'utf8')
 // 服务端渲染异常时可能只输出部分首页，逐段检查生成结果。
-const sections = ['overview', 'playback', 'library', 'content-search', 'device-sync', 'recap', 'devices', 'features', 'install']
+const sections = ['overview', 'playback', 'quality', 'library', 'tracking', 'content-search', 'device-sync', 'recap', 'devices', 'features', 'install']
 let lastSection = -1
 for (const id of sections) {
   const offset = home.indexOf(`id="${id}"`)

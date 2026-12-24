@@ -2,6 +2,7 @@
 import { onMounted, onUnmounted, ref } from 'vue'
 import { withBase } from 'vitepress'
 import RecapPreview from './RecapPreview.vue'
+import RecapInsights from './RecapInsights.vue'
 import TicketPreview from './TicketPreview.vue'
 import { useStoryScroll } from './useStoryScroll'
 
@@ -10,19 +11,20 @@ const recap = ref<HTMLElement>()
 const album = ref<HTMLElement>()
 const tickets = ref<InstanceType<typeof TicketPreview>>()
 const showingTickets = ref(false)
-let lastSide = false
+const insights = ref(false)
+let lastStep = 0
 let transition: Animation | undefined
 const { reduced, visible } = useStoryScroll(host, progress => {
-  // 滞回区避免滚轮在边界附近轻微回弹时来回翻页。
-  const side = lastSide ? progress > .37 : progress >= .55
-  if (side !== lastSide && !recap.value?.querySelector('dialog[open]')) {
-    lastSide = side
-    show(side)
+  const step = Math.min(2, Math.floor(progress * 3))
+  if (step !== lastStep && !recap.value?.querySelector('dialog[open]')) {
+    lastStep = step
+    show(step === 2, step === 1)
   }
 })
 
-function show(next: boolean) {
-  if (showingTickets.value === next) return
+function show(next: boolean, portrait = false) {
+  insights.value = portrait
+  if (next === showingTickets.value) return
   transition?.cancel()
   showingTickets.value = next
   if (!next) {
@@ -64,13 +66,18 @@ onUnmounted(() => {
         <p class="zp-label">观看回顾与光影票根</p>
         <h2>看过的故事，<br>留下来的时光。</h2>
         <div class="tabs" role="group" aria-label="回顾与票根演示">
-          <button type="button" :aria-pressed="!showingTickets" @click="show(false)">观看回顾</button>
+          <button type="button" :aria-pressed="!showingTickets && !insights" @click="show(false)">观看回顾</button>
+          <button type="button" :aria-pressed="insights" @click="show(false, true)">观影画像</button>
           <button type="button" :aria-pressed="showingTickets" @click="show(true)">光影票根</button>
         </div>
-        <div class="story-copy" :key="String(showingTickets)">
+        <div class="story-copy" :key="Number(showingTickets)*2+Number(insights)">
           <template v-if="showingTickets">
             <p>看完电影或一整季剧，留一张票根。翻到背面，记下那天和谁一起看，还有哪句台词一直记到今天。</p>
             <a class="zp-link" :href="withBase('/docs/media/ticket-album')">了解光影票根</a>
+          </template>
+          <template v-else-if="insights">
+            <p>深夜放映员，还是周末影院常客？看看自己的观影习惯，再按「深夜放映厅」「久别重逢」翻看这一年的片单。</p>
+            <a class="zp-link" :href="withBase('/docs/media/history/viewing-recap')">观影画像 · 新版预览</a>
           </template>
           <template v-else>
             <p>从年初的第一部电影，到隔了 67 天又接着看的剧。按月或按年，播放属于你的观影回顾。</p>
@@ -79,7 +86,8 @@ onUnmounted(() => {
         </div>
       </div>
       <div class="visual">
-        <div class="recap-side" ref="recap" :inert="showingTickets"><RecapPreview /></div>
+        <div class="recap-side" ref="recap" :inert="showingTickets || insights" :style="{ visibility: insights ? 'hidden' : undefined }"><RecapPreview /></div>
+        <RecapInsights v-if="insights" />
         <div class="album-side" ref="album" :inert="!showingTickets"><TicketPreview ref="tickets" /></div>
       </div>
     </div>
@@ -109,7 +117,7 @@ onUnmounted(() => {
 .memory .zp-link:hover { color: white; }
 .memory .story-copy p { color: #c6d0e1; min-height: 5.55em; font-size: clamp(15px,1.18vw,18px); }
 .keepsake .story-copy p { color: #eee1d8; }
-.tabs { display: flex; gap: 28px; margin-block: 28px 18px; border-bottom: 1px solid #ffffff2b; }
+.tabs { display: flex; gap: clamp(12px,2vw,26px); margin-block: 28px 18px; border-bottom: 1px solid #ffffff2b; }
 .tabs button { min-height: 46px; position: relative; color: #bdc7d6; font-size: 15px; }
 .tabs button[aria-pressed=true], .tabs button:hover { color: white; }
 .tabs button[aria-pressed=true]::after { content: ''; height: 2px; position: absolute; inset: auto 0 -1px; background: var(--story-accent); }

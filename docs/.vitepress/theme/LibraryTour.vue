@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from 'vue'
+import SourceFlow from './SourceFlow.vue'
 import { useStoryScroll } from './useStoryScroll'
 import { withBase } from 'vitepress'
 import mountain from '../../assets/welcome/Mountain.webp'
@@ -26,12 +27,12 @@ const steps = [
   },
   {
     name: '媒体详情', scene: 'detail',
-    text: '打开一部作品，简介、分季和每集的画面都在眼前。有多个片源时，还能挑选想看的版本。',
-    path: 'home/media-detail', link: '了解媒体详情'
+    text: '每一集的精彩片段，提前一睹为快。喜欢哪一幕，就从哪一幕开始看。',
+    path: 'home/highlights', link: '了解精彩片段'
   },
   {
     name: '动态栏目', scene: 'collection',
-    text: '给首页加一栏「科幻之夜」。选好题材和观看状态，新片自动加入，看完的电影自动移出。',
+    text: '给自己留一栏「科幻之夜」。新片自动加入，看过的电影悄悄退场。',
     path: 'home/layout#dynamic-columns', link: '创建动态栏目'
   }
 ]
@@ -76,7 +77,9 @@ function selectStep(index: number) {
 </script>
 
 <template>
-  <section ref="tour" id="library" class="library-track">
+  <section id="library" class="library-track">
+    <SourceFlow />
+    <div ref="tour" class="tour-scroll">
     <div class="zp-tour zp-width"
     :class="{ running: visible && !paused && !reduced, staticPreview, reduced }">
     <div class="tour-copy">
@@ -145,7 +148,16 @@ function selectStep(index: number) {
               <span>♥</span><span>⇄</span><span>···</span>
             </div>
           </div>
-          <div class="season">
+          <div class="season highlights">
+            <div class="season-title"><b>精彩</b><small>第 2 集 · 蓝色洋流</small></div>
+            <div class="episodes">
+              <div v-for="(clip,i) in ['迁徙的开始','穿过珊瑚礁','随洋流远行']" :key="clip" class="episode">
+                <div class="still"><img :src="[shoal,reef,turtle][i]" alt=""><small>{{ ['00:03:18','00:18:46','00:32:15'][i] }}</small></div>
+                <b>{{ clip }}</b>
+              </div>
+            </div>
+          </div>
+          <div class="season episode-list">
             <div class="season-title"><b>剧集</b><small>来源：NAS　 共 3 集</small><span>第 1 季　⌄</span><span>···</span> ‹　› </div>
             <div class="episodes">
               <div v-for="(episode, i) in episodes" :key="episode.title" class="episode" :style="{ '--i': i }">
@@ -175,6 +187,7 @@ function selectStep(index: number) {
       </div>
     </div>
     </div>
+    </div>
   </section>
 </template>
 
@@ -189,7 +202,7 @@ function selectStep(index: number) {
   --ease: cubic-bezier(.22,.75,.18,1);
 }
 @media (min-width: 961px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
-  .library-track { min-height: calc(208svh - 65px); }
+  .tour-scroll { min-height: calc(208svh - 65px); }
   .zp-tour {
     position: sticky;
     top: 65px;
@@ -477,6 +490,13 @@ function selectStep(index: number) {
   background: var(--app-panel);
   border-radius: .9cqw;
 }
+.highlights { opacity:0; }
+[data-scene="detail"] .episode-list { animation: leave-list .4s 2.35s both; }
+[data-scene="detail"] .highlights { animation: lift-clips .48s 2.42s both; }
+[data-scene="detail"] .highlights .still img { animation: preview-clip 2.2s 2.45s both; }
+@keyframes leave-list { to { transform:translateY(-45%); opacity:0; } }
+@keyframes lift-clips { from { transform:translateY(30%); } to { opacity:1; } }
+@keyframes preview-clip { to { transform:scale(1.16); } }
 .season-title {
   padding: .95cqw 1.35cqw;
   gap: 1.25cqw;
@@ -498,8 +518,8 @@ function selectStep(index: number) {
 .still img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
 .still small { left: .5cqw; bottom: .5cqw; }
 .still i { background: #18243780; }
-.episode:first-child i { background: #107333; }
-.episode:first-child .still::after { content: ''; position: absolute; inset: auto 0 0; height: .45cqw; background: #eaae3a; }
+.episode-list .episode:first-child i { background: #107333; }
+.episode-list .episode:first-child .still::after { content: ''; position: absolute; inset: auto 0 0; height: .45cqw; background: #eaae3a; }
 .play-mark {
   position: absolute;
   inset: 50% auto auto 50%;

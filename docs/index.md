@@ -7,6 +7,9 @@ description: zPlayer 是面向 Windows、Android 和 iOS 的媒体库与播放�
 
 <script setup>
 import { onMounted, onUnmounted, ref } from 'vue'
+import QualityCompare from './.vitepress/theme/QualityCompare.vue'
+import TrackingStory from './.vitepress/theme/TrackingStory.vue'
+import FeatureMosaic from './.vitepress/theme/FeatureMosaic.vue'
 import HomeHero from './.vitepress/theme/HomeHero.vue'
 import PlaybackDemo from './.vitepress/theme/PlaybackDemo.vue'
 import SyncPreview from './.vitepress/theme/SyncPreview.vue'
@@ -46,24 +49,26 @@ onUnmounted(() => observer?.disconnect())
       <div class="zp-playback">
         <a href="./docs/player/danmaku">
           <svg class="zp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14h3l3-9 5 14 3-9 2 4h4"/></svg>
-          <h3>弹幕高能曲线</h3>
-          <p>从进度条上的高峰找到大家讨论最热烈的时刻，还能看出哪些片段已经看过。</p>
+          <h3>观影高能曲线</h3>
+          <p>弹幕越密集，曲线越高。哪一幕最让人沸腾，一眼就能找到。</p>
         </a>
         <a href="./docs/player/subtitles">
           <svg class="zp-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M6 12h4m4 0h4M6 16h12"/></svg>
           <h3>多轨字幕与翻译</h3>
-          <p>用 zPlayer 字幕引擎同时显示原文和译文，分别调整字号、位置和描边。</p>
+          <p>原文和译文同屏，听懂对白里的意思，也读出原话的韵味。</p>
         </a>
         <a href="./docs/player/video-quality">
           <svg class="zp-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3H4v5m11-5h5v5M4 16v5h5m11-5v5h-5M12 7l1.5 3.5L17 12l-3.5 1.5L12 17l-1.5-3.5L7 12l3.5-1.5Z"/></svg>
-          <h3>Anime4K 与运动补帧</h3>
-          <p>用 Anime4K 改善低分辨率动画的线条，或按电脑性能选择运动补帧预设。</p>
+          <h3>画质增强</h3>
+          <p>动画的线条更清晰，快速移动的镜头也更流畅。</p>
         </a>
       </div>
       <a class="zp-link" href="./docs/player/">探索更多播放功能</a>
+      <QualityCompare />
     </div>
   </section>
   <LibraryTour />
+  <TrackingStory />
   <SearchStory />
   <section class="zp-sync zp-width" id="device-sync">
     <p class="zp-label">设备同步</p>
@@ -84,7 +89,8 @@ onUnmounted(() => observer?.disconnect())
   </section>
   <MemoryStory />
   <DeviceShowcase />
-  <details id="features" class="zp-directory zp-width">
+  <FeatureMosaic />
+  <details class="zp-directory zp-width">
     <summary>探索全部功能与使用指南</summary>
     <nav aria-label="功能文档">
       <div>
@@ -103,7 +109,7 @@ onUnmounted(() => observer?.disconnect())
         <a class="zplayer-home-advantage-title" href="./docs/player/video-quality">画面预设与滤镜</a>
         <a class="zplayer-home-advantage-title" href="./docs/player/audio">音频控制中心</a>
         <a class="zplayer-home-advantage-title" href="./docs/player/subtitles">多字幕系统</a>
-        <a class="zplayer-home-advantage-title" href="./docs/player/music">动画 MV</a>
+        <a class="zplayer-home-advantage-title" href="./docs/player/whisper">AI 实时字幕</a>
       </div>
       <div>
         <h3>智能与回顾</h3>
