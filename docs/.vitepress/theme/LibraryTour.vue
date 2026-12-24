@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from 'vue'
+import { ref } from 'vue'
+import { useStoryScroll } from './useStoryScroll'
 import { withBase } from 'vitepress'
 import mountain from '../../assets/welcome/Mountain.webp'
 import coast from '../../assets/welcome/Coast.webp'
@@ -55,20 +56,16 @@ const episodes = [
 
 const tour = ref<HTMLElement>()
 const active = ref(0)
-const inView = ref(false)
 const paused = ref(false)
 const staticPreview = ref(false)
-const reduced = ref(false)
-const visible = ref(true)
-let observer: IntersectionObserver | undefined
-let preference: MediaQueryList
+let lastStep = -1
+const { reduced, visible } = useStoryScroll(tour, progress => {
+  const index = Math.min(3, Math.floor(progress * 4))
+  // 在每段的边界切换。停下来时恢复原有自动演示，手动选择也不会被同一段抢回。
+  if (index !== lastStep && !paused.value) selectStep(index)
+  lastStep = index
+})
 
-function checkMotion() {
-  reduced.value = preference.matches
-}
-function checkVisibility() {
-  visible.value = !document.hidden
-}
 function selectStep(index: number) {
   if (index === active.value) return
   active.value = index
@@ -76,35 +73,16 @@ function selectStep(index: number) {
   staticPreview.value = paused.value
 }
 
-onMounted(() => {
-  preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-  checkMotion()
-  checkVisibility()
-  preference.addEventListener('change', checkMotion)
-  document.addEventListener('visibilitychange', checkVisibility)
-  if (!('IntersectionObserver' in window)) {
-    inView.value = true
-    return
-  }
-  observer = new IntersectionObserver(([entry]) => {
-    inView.value = entry.intersectionRatio >= .35
-  }, { threshold: .35 })
-  observer.observe(tour.value!)
-})
-onUnmounted(() => {
-  observer?.disconnect()
-  preference.removeEventListener('change', checkMotion)
-  document.removeEventListener('visibilitychange', checkVisibility)
-})
 </script>
 
 <template>
-  <section ref="tour" id="library" class="zp-tour zp-width"
-    :class="{ running: inView && visible && !paused && !reduced, staticPreview, reduced }">
+  <section ref="tour" id="library" class="library-track">
+    <div class="zp-tour zp-width"
+    :class="{ running: visible && !paused && !reduced, staticPreview, reduced }">
     <div class="tour-copy">
       <p class="zp-label">私人媒体库</p>
-      <h2>影片分散在各处，<br>片库只有一个。</h2>
-      <p>本地硬盘、SMB、WebDAV，或是家里的 Emby、Jellyfin 和 Plex，连上就能一起浏览。</p>
+      <h2>让收藏，<br>井然有序。</h2>
+      <p>从本地硬盘到家里的 NAS，把散落的影片整理成自己的海报墙。</p>
       <div class="modes" role="group" aria-label="私人媒体库演示">
         <button v-for="(step, index) in steps" :key="step.scene" type="button"
           :aria-pressed="index === active" @click="selectStep(index)">
@@ -196,6 +174,7 @@ onUnmounted(() => {
         </div>
       </div>
     </div>
+    </div>
   </section>
 </template>
 
@@ -205,9 +184,19 @@ onUnmounted(() => {
   grid-template-columns: 58% 37%;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid var(--line);
+
   padding-block: clamp(72px, 8vw, 128px);
   --ease: cubic-bezier(.22,.75,.18,1);
+}
+@media (min-width: 961px) and (min-height: 650px) and (prefers-reduced-motion: no-preference) {
+  .library-track { min-height: calc(208svh - 65px); }
+  .zp-tour {
+    position: sticky;
+    top: 65px;
+    height: calc(100svh - 65px);
+    padding-block: 0;
+  }
+  .tour-screen { max-width: calc((100svh - 150px) * 1.28); justify-self: center; }
 }
 .modes {
   display: flex;

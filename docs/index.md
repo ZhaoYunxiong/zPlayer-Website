@@ -12,8 +12,9 @@ import PlaybackDemo from './.vitepress/theme/PlaybackDemo.vue'
 import SyncPreview from './.vitepress/theme/SyncPreview.vue'
 import { syncExamples } from './.vitepress/theme/syncExamples'
 import LibraryTour from './.vitepress/theme/LibraryTour.vue'
-import RecapPreview from './.vitepress/theme/RecapPreview.vue'
-import TicketPreview from './.vitepress/theme/TicketPreview.vue'
+import SearchStory from './.vitepress/theme/SearchStory.vue'
+import MemoryStory from './.vitepress/theme/MemoryStory.vue'
+import DeviceShowcase from './.vitepress/theme/DeviceShowcase.vue'
 import './.vitepress/theme/home.css'
 
 const landing = ref(null)
@@ -29,7 +30,7 @@ onMounted(() => {
       observer.unobserve(entry.target)
     }
   }, { rootMargin: '0px 0px -6% 0px' })
-  landing.value.querySelectorAll('.play-demo, .zp-playback, .zp-sync .zp-pair, .zp-stories section, .ticket')
+  landing.value.querySelectorAll('.play-demo, .zp-playback, .zp-sync .zp-pair, .zp-devices, .zp-start')
     .forEach(element => observer.observe(element))
 })
 onUnmounted(() => observer?.disconnect())
@@ -62,10 +63,12 @@ onUnmounted(() => observer?.disconnect())
       <a class="zp-link" href="./docs/player/">探索更多播放功能</a>
     </div>
   </section>
+  <LibraryTour />
+  <SearchStory />
   <section class="zp-sync zp-width" id="device-sync">
     <p class="zp-label">设备同步</p>
-    <h2>换台设备，<span>收藏和片单都在。</span></h2>
-    <p>Windows 和 Android 在同一局域网配对，无需账号。每台设备都能单独选择要同步的内容。</p>
+    <h2>换台设备，<span>一切如常。</span></h2>
+    <p>Windows 和 Android 在同一局域网配对，无需账号。六类内容，每台设备都能单独选择。</p>
     <SyncPreview />
     <ul class="zp-sync-types" aria-label="可同步的六类内容">
       <li v-for="item in syncExamples" :key="item.label">
@@ -79,38 +82,10 @@ onUnmounted(() => observer?.disconnect())
       <a class="zp-link" href="./docs/sync/device-sync#source-transfer">导入媒体来源</a>
     </div>
   </section>
-  <LibraryTour />
-  <div class="zp-stories zp-width">
-    <section>
-      <p class="zp-label">AI 内容搜索</p>
-      <h2>记得那一幕，<br>不必记住第几分钟。</h2>
-      <p>试着搜「主角第一次在雨中见面」。配置 AI 并建立索引后，就能从当前影片中找到相关片段，点一下跳到对应时间。</p>
-      <a class="zp-link" href="./docs/player/content-modules#content-search">了解内容搜索</a>
-      <div class="zp-story-image zp-search">
-        <img src="./assets/screenshots/player-content-structure.webp" width="502" height="1036" loading="lazy" decoding="async" alt="播放器的章节书签和内容结构" />
-        <img src="./assets/screenshots/player-content-search.webp" width="502" height="1036" loading="lazy" decoding="async" alt="用场景描述搜索片段，查看匹配的时间和画面" />
-      </div>
-    </section>
-    <section id="recap" class="zp-recap">
-      <RecapPreview>
-        <p class="zp-label">观看回顾 · 新版预览</p>
-        <h2>这一年，<br>看过的故事。</h2>
-        <a class="zp-link" href="./docs/media/history/viewing-recap">了解月度与年度回顾</a>
-      </RecapPreview>
-    </section>
-  </div>
-  <section class="zp-keepsake zp-width" id="ticket-album">
-    <div>
-      <p class="zp-label">光影票根</p>
-      <h2>散场了，<br>留一张票根。</h2>
-      <p>看完一部电影或追完一整季，zPlayer 可以自动生成纪念票。翻到背面，记下那天和谁一起看、打了几颗星，还有哪句话一直记到今天。</p>
-      <p>重温时再收一张，年底就有了一整面属于你的票根墙。</p>
-      <a class="zp-link" href="./docs/media/ticket-album">了解光影票根</a>
-    </div>
-    <TicketPreview />
-  </section>
-  <details class="zp-directory zp-width">
-    <summary>全部功能与使用指南</summary>
+  <MemoryStory />
+  <DeviceShowcase />
+  <details id="features" class="zp-directory zp-width">
+    <summary>探索全部功能与使用指南</summary>
     <nav aria-label="功能文档">
       <div>
         <h3>媒体库</h3>
@@ -136,6 +111,7 @@ onUnmounted(() => observer?.disconnect())
         <a class="zplayer-home-advantage-title" href="./docs/settings/ai#视觉模型与多模态">多模态 AI</a>
         <a class="zplayer-home-advantage-title" href="./docs/player/content-modules">书签与笔记系统</a>
         <a class="zplayer-home-advantage-title" href="./docs/media/history">播放历史</a>
+        <a class="zplayer-home-advantage-title" href="./docs/media/history/viewing-recap">观看回顾</a>
         <a class="zplayer-home-advantage-title" href="./docs/media/ticket-album">光影票根</a>
         <a class="zplayer-home-advantage-title" href="./docs/media/home/highlights">精彩片段</a>
       </div>
@@ -152,7 +128,8 @@ onUnmounted(() => observer?.disconnect())
     </nav>
     <a class="zp-link" href="./docs/features">查看完整文档索引</a>
   </details>
-  <section class="zp-start zp-width">
+  <section id="install" class="zp-start zp-width">
+    <img src="/assets/logo.png" alt="" width="68" height="68" loading="lazy" />
     <h2>打开你的私人影院。</h2>
     <p>适用于 Windows、Android、iPhone 和 iPad</p>
     <div>
