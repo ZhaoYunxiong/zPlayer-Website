@@ -32,7 +32,7 @@
 | 海报、背景与空间场景 | 空间景深海报、背景海报轮播、演员头像去背景、分季图片和手动选图记忆 | [海报、背景与空间场景](/docs/media/home/artwork-and-spatial) |
 | 光影票根 | 为看完的电影和追完的剧集生成纪念票根，写观后感、保存留影、导出票根墙与备份 | [光影票根](/docs/media/ticket-album) |
 | 多级片单 | 片单里可以再放片单，同一张片单也能出现在多个片单中，播放时会记住进度 | [片单](/docs/media/home/playlists) |
-| 播放历史与统计 | 查看单次播放、作品历程、统计排行，以及月度和年度片单；剧名前显示季集 | [历史记录](/docs/media/history)、[作品观看详情](/docs/media/history/work-details)、[播放统计](/docs/media/history/playback-statistics)、[观看回顾](/docs/media/history/viewing-recap) |
+| 播放历史与统计 | 查看单次播放、作品历程、统计排行和月度与年度片单，新版可播放观影时刻 | [历史记录](/docs/media/history)、[作品观看详情](/docs/media/history/work-details)、[播放统计](/docs/media/history/playback-statistics)、[观看回顾](/docs/media/history/viewing-recap) |
 | 收藏与继续观看 | 收藏喜欢的内容，并从上次进度继续播放；可以在片尾开始时就算看完 | [收藏、观看状态与继续观看](/docs/media/home/favorites-and-history) |
 | 观看进度同步 | 同步媒体服务器、Bangumi 与 Trakt 的观看状态 | [同步功能](/docs/sync/) |
 | 历史同步 | 按作品或单集推送、拉取观看记录，也可从备份恢复本地历史 | [历史同步](/docs/sync/history-sync) |

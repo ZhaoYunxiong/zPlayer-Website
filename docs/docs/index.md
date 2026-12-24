@@ -36,7 +36,7 @@
 - [历史记录](/docs/media/history)：按日期展开作品和每次播放，搜索、筛选或删除记录；剧名前会显示季数和集数。
 - [作品观看详情](/docs/media/history/work-details)：查看一部作品的累计观看、分季进度和完整历程。
 - [播放统计](/docs/media/history/playback-statistics)：查看统计口径、观看分布和作品排行，点击数字核对记录。
-- [观看回顾](/docs/media/history/viewing-recap)：翻看月度、年度片单，以及重看、完季和续看节点。
+- [观看回顾](/docs/media/history/viewing-recap)：翻看月度与年度片单，了解新版如何播放观影时刻、查看重看和续看记录。
 - [光影票根](/docs/media/ticket-album)：把看完的电影和追完的剧集做成纪念票根、观后感与年度票根墙。
 - [追剧日历](/docs/media/tracking-calendar)：集中查看正在追的剧集排期、片源和观看进度。
 

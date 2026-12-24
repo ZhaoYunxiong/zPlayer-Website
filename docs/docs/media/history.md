@@ -22,7 +22,7 @@ import historyScreenshot from '../../assets/screenshots/history.webp'
 | 某一天看了什么、每次从何时看到何时 | 当前历史记录列表 |
 | 一部作品跨日期、跨季的完整观看历程 | 卡片上的“查看全部历史”，进入[作品观看详情](/docs/media/history/work-details) |
 | 一段时间看了多久、什么作品看得最多 | 页面上方的[播放统计](/docs/media/history/playback-statistics) |
-| 某个月或某一年看过哪些作品、留下哪些观看节点 | 播放统计上方“回顾”，进入[观看回顾](/docs/media/history/viewing-recap) |
+| 回看一个月或一年的观影时刻，查看片单 | 在“播放统计”上方选择[回顾](/docs/media/history/viewing-recap)，新版还可[播放回顾](/docs/media/history/viewing-recap#play-recap) |
 
 ## 展开作品和单次播放
 
@@ -101,6 +101,8 @@ import historyScreenshot from '../../assets/screenshots/history.webp'
 这些历史删除操作不会删除媒体文件，也不会自动清除媒体服务器、Bangumi 或 Trakt 的远端记录。远端同步关系见[同步功能](/docs/sync/)。
 
 ## 恢复历史记录与撤销 {#history-recovery}
+
+切换 Windows 商店版和普通桌面版后，如果全部历史突然消失，请先[检查当前版本和数据目录](/docs/sync/troubleshooting#missing-history)，保留两边的备份。
 
 历史记录页面还提供“恢复历史记录”，用于把丢失或清空的历史找回来：
 

@@ -80,7 +80,7 @@ import statisticsScreenshot from '../../../assets/screenshots/history-playback-s
 
 “待续媒体”显示已有进度、尚未完成的内容，可以播放或查看对应记录。预览数量会随页面空间调整，“查看全部”打开当前范围内的完整待续记录。
 
-点击页面上方“回顾”，进入独立的[观看回顾](/docs/media/history/viewing-recap)页面，再选择月度或年度。回顾围绕片单、第一次与最后一次观看、重看、看完一季或隔一段时间后续看这些节点展开。
+点击页面上方的“回顾”，选择月度或年度。新版[观看回顾](/docs/media/history/viewing-recap)可以按时间播放观影时刻，也可以点开卡片查看重看、完季和续看的明细。
 
 ## 数据变化与删除
 
