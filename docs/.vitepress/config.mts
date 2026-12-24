@@ -274,6 +274,7 @@ export default defineConfig({
     ['meta', { name: 'twitter:card', content: 'summary' }]
   ],
   themeConfig: {
+    returnToTopLabel: '回到顶部',
     logo: '/assets/logo.png',
     siteTitle: 'zPlayer',
     nav,

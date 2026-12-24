@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#101d4a"/><stop offset=".36" stop-color="#496bb1"/>
+      <stop offset=".58" stop-color="#e9a0a1"/><stop offset=".72" stop-color="#ffd59d"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#6889b0"/><stop offset=".5" stop-color="#293f75"/><stop offset="1" stop-color="#081938"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#fff5ca" stop-opacity=".62"/><stop offset="1" stop-color="#ffc29d" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="beam">
+      <stop stop-color="#fff3ba" stop-opacity="0"/><stop offset="1" stop-color="#fff3ba" stop-opacity=".53"/>
+    </linearGradient>
+    <pattern id="stars" width="293" height="156" patternUnits="userSpaceOnUse">
+      <path d="M15 34h1m91 9h1m71 60h1m28-51h1m26 68h1m-161 9h1m-49-51h1m117 2h1" stroke="#dceaff" stroke-linecap="round" stroke-width="1.6"/>
+      <circle cx="167" cy="14" r="1.7" fill="#fffaeb"/>
+    </pattern>
+    <pattern id="lights" width="73" height="33" patternUnits="userSpaceOnUse">
+      <path d="M0 5h4m6 0h3m26 11h2m9 0h5M16 22h5m3 0h3m30-15h3m6 24h5" stroke="#ffce90" stroke-width="2.8"/>
+    </pattern>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h1200v630H0z"/>
+  <path fill="url(#stars)" opacity=".65" d="M0 0h1200v277H0z"/>
+  <circle cx="354" cy="218" r="212" fill="url(#glow)"/>
+  <circle cx="354" cy="218" r="50" fill="#fff4d5"/>
+  <path fill="#ffceb4" opacity=".48" d="m0 239 106 7 71-6 107 16 66-2 103 12-453-5Zm128 44 414-4 61 11-340 3Zm521-41 146-6 156-25 249 9v19l-333 7Z"/>
+  <path fill="#82769c" d="M0 304 73 333 137 310 239 361 348 333 457 371 501 353 567 375 732 304 819 329 921 280 1200 255V449H0Z"/>
+  <path fill="#4b5583" d="M0 277 121 352 183 341 291 386 400 404 488 390 543 405 782 346 938 363 1200 238V443H0Z"/>
+  <path fill="#283a67" d="m0 311 116 67 82 6 146 39 112-1 127-16 55 4 143-34 191 15 228-81v170H0Z"/>
+  <path fill="url(#lights)" d="M0 377 118 402 195 397 291 428H0Zm411 51 155-14 67 2 101-20 150 35Z"/>
+  <path fill="url(#sea)" d="M0 430h1200v200H0z"/>
+  <path stroke="#ffc997" opacity=".55" stroke-width="3" d="M289 435h122m-95 6h66m-95 7h79m12 0h37m-94 9h78m-148 13h77m14 0h82m-164 12h137m-49 14h107m-196 23h138m-94 16h73"/>
+  <path stroke="#c8deff" opacity=".38" stroke-width="2" d="M45 440h157m201 2h250m-71 13h193m-579 5H40m15 25h152m215-5h101m-56 22h227m-468 32H64m427 17h132"/>
+  <path fill="#101f3c" d="m1200 295-107 42-21 48-92 26-52-18-77 18-82 78-116 37-40 104h587ZM0 487l53 6 34 24 70 18 9 22 100 21 53 52H0Z"/>
+  <path fill="url(#beam)" d="m947 267-530-93v135l530-34Z"/>
+  <path fill="#e5b49b" d="m935 287-14 110h54l-14-110Z"/>
+  <path fill="#754b67" d="M949 287v110h26l-14-110Z"/>
+  <path fill="#14233e" d="M924 281h48v8h-48zm5-19 19-16 19 16v19h-38zm1 47h37v12h-37zm-6 50h47v14h-47zm50 8h39v40h-39z"/>
+  <path fill="#fffacb" d="M934 265h27v13h-27zm45 111h9v12h-9zm18 0h9v12h-9z"/>
+  <circle cx="948" cy="271" r="47" fill="url(#glow)"/>
+</svg>
